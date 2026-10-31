@@ -1,7 +1,8 @@
 {
     "base_id": "GP004",
-    "brim_object_gap": "0.13",
+    "brim_object_gap": "0",
     "brim_type": "outer_only",
+    "brim_width": "10",
     "enable_support": "1",
     "from": "User",
     "inherits": "0.20mm Standard @Creality Hi 0.4 nozzle",
