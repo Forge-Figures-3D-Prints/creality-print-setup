@@ -256,7 +256,7 @@ prints that don't need it every layer:
 | Preset suffix | Runs | Purge | Per 500 layers |
 | --- | --- | --- | --- |
 | `- Purge and Wipe Nozzle After Each Layer` | every layer but the first | 20 mm | ~30 g, ~2.5 h |
-| `- Purge & Wipe Nozzle Every 5th Layer` | every 10th layer, despite the name | 6 mm | ~1 g, ~8 min |
+| `- Purge & Wipe Nozzle Every 5th Layer` | every 5th layer | 20 mm | ~6 g, ~30 min |
 | `- Purge & Wipe Nozzle Every 10th Layer` | every 10th layer | 20 mm | ~3 g, ~15 min |
 | `- Purge & Wipe Nozzle Every 10th Layer — SA Filament ABS` | every 10th layer | 20 mm | ~3 g, ~15 min |
 | `- Wipe Nozzle Only` | every layer but the first | none | no filament, ~35 min |
@@ -268,9 +268,7 @@ tail leaves a drooping strand that anchors there, rather than one that springs
 back up with the nozzle. The part fan then runs flat out for 8 s to harden it
 before the wipe. Wipe-only skips all of that and just cleans the tip.
 
-The `Every 5th Layer` preset is the exception. As saved in Creality Print it
-runs on every 10th layer, with a single 6 mm purge at F180 and a 5 s cooling
-blast. The `SA Filament ABS` preset is the `Every 10th Layer` one with a 0.1 mm
+The `SA Filament ABS` preset is the `Every 10th Layer` one with a 0.1 mm
 Z offset, for SA Filament ABS.
 
 The time and filament figures are worked out from the G-code, not measured —
