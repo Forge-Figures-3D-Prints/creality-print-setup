@@ -17,13 +17,19 @@
     ],
     "from": "User",
     "full_fan_speed_layer": [
-        "5"
+        "10"
     ],
     "inherits": "Generic PETG @Creality K2 Plus 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "Generic PETG @Creality K2 Plus 0.4 nozzle - Calibrated",
     "reduce_fan_stop_start_freq": [
         "0"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "85"
     ],
     "version": "26.8.29.18"
 }

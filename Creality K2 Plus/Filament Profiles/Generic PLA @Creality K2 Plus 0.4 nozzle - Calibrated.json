@@ -22,5 +22,11 @@
     "overhang_fan_speed": [
         "75"
     ],
+    "textured_plate_temp": [
+        "65"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "70"
+    ],
     "version": "26.8.29.18"
 }
