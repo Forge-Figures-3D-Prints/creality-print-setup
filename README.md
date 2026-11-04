@@ -376,7 +376,9 @@ tools/sync.py import     # repo -> Creality Print, on a new machine
 
 Add `-n` to any of them to see what would happen without writing. Restart
 Creality Print after an `import`. If you have several accounts or app versions,
-pass `--account <id>` or `--app <path>`. Account folders containing no presets
+pass `--account <id>` or `--app <path>`. Each Creality Print upgrade copies
+the presets into a new version folder (`7.0`, `7.3`, …) and stops reading the
+old one, so the script always uses the newest version folder that holds presets. Account folders containing no presets
 — Creality Print leaves them behind holding only sync bookkeeping — are skipped
 rather than offered as a choice.
 
@@ -390,13 +392,13 @@ local-only until you next edit and save each one.
 python3 tools/test_sync.py
 ```
 
-13 tests covering both directions, run against a synthetic Creality Print
+14 tests covering both directions, run against a synthetic Creality Print
 install in a temp directory. Nothing reads or writes your real preset folder,
 so it is safe to run any time. They cover the things that would quietly lose a
 profile: filename-vs-internal-name identity, round-trip fidelity, export not
 duplicating a renamed file, machine-bound keys never reaching the repo, `.bak`
 backups before an overwrite, `--dry-run` writing nothing, `.syncignore`
-behaviour, printer routing, and full-vs-minimal shapes comparing equal.
+behaviour, picking the newest app version folder, printer routing, and full-vs-minimal shapes comparing equal.
 
 **What this cannot prove** is that Creality Print itself accepts a restored
 preset — the tests exercise the script, not the slicer. Restored presets have no
