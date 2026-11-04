@@ -84,7 +84,19 @@ def app_roots() -> list[str]:
         base = f"{home}/.config/Creality/Creality Print"
     roots = [p for p in glob.glob(f"{base}/*/user/*") if os.path.isdir(p)]
     # newest app version first, real accounts before the signed-out "default"
-    return sorted(roots, key=lambda p: (os.path.basename(p) == "default", p), reverse=False)
+    return sorted(roots, key=lambda p: (_neg_version(_version_of(p)),
+                                        os.path.basename(p) == "default", p))
+
+
+def _version_of(root: str) -> str:
+    """'.../Creality Print/7.3/user/123' -> '7.3'"""
+    return os.path.basename(os.path.dirname(os.path.dirname(root)))
+
+
+def _neg_version(version: str) -> tuple:
+    """Sort key putting the highest version first; 7.10 sorts above 7.3."""
+    parts = re.findall(r"\d+", version)
+    return tuple(-int(p) for p in parts) if parts else (1,)
 
 
 def has_presets(root: str) -> bool:
@@ -97,6 +109,10 @@ def pick_root(args) -> str:
     roots = app_roots()
     if not roots:
         sys.exit("No Creality Print install found. Pass --app <path to user/<account-id>>.")
+    # Each Creality Print upgrade migrates presets into a new <version> folder and
+    # leaves the old one behind, unused. Only the newest version with presets is live.
+    live = next((_version_of(r) for r in roots if has_presets(r)), _version_of(roots[0]))
+    roots = [r for r in roots if _version_of(r) == live]
     if args.account:
         for r in roots:
             if os.path.basename(r) == args.account:

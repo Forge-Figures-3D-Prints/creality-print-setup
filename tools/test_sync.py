@@ -20,6 +20,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("sync", os.path.join(HERE, "sync.py"))
@@ -212,6 +213,28 @@ class SyncTest(unittest.TestCase):
                    {"name": "p", "inherits": ""})
         chosen = sync.pick_root(argparse.Namespace(app=None, account="Other"))
         self.assertEqual(os.path.basename(chosen), "Other")
+
+    def test_newest_app_version_is_used(self):
+        """An upgrade leaves the old version folder behind; only the newest is live."""
+        home = os.path.join(self.tmp, "home")
+        base = os.path.join(home, "Library", "Application Support", "Creality", "Creality Print")
+        for version in ("7.0", "7.3", "7.10"):
+            write_json(os.path.join(base, version, "user", "acct", "process", "p.json"),
+                       {"name": "p", "inherits": ""})
+        sync.app_roots = self._real_app_roots
+        old_home = os.environ.get("HOME")
+        os.environ["HOME"] = home
+        try:
+            with mock.patch.object(sync.platform, "system", return_value="Darwin"):
+                for account in (None, "acct"):
+                    chosen = sync.pick_root(argparse.Namespace(app=None, account=account))
+                    self.assertEqual(sync._version_of(chosen), "7.10",
+                                     f"picked a stale version folder (account={account!r})")
+        finally:
+            if old_home is None:
+                os.environ.pop("HOME", None)
+            else:
+                os.environ["HOME"] = old_home
 
     def test_printer_routing(self):
         cases = [
