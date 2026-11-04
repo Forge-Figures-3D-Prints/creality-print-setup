@@ -22,15 +22,15 @@ Creality Print keeps user presets in an application-support folder that gets wip
 | Creality Hi | — | PLA · PLA (0.2 nozzle) · PETG · ABS | PLA · PETG · ASA · PLA (keyrings, 0.4 and 0.2 nozzle) · PLA (detail text) |
 | Creality K1 Max | PLA · PETG · ASA | PLA · PETG · ABS · ASA | PLA · PETG · ASA |
 | Creality K2 Plus | Purge and wipe (every layer · 5th · 10th · 10th for SA ABS) · wipe only (every layer · 10th) | PLA · PETG · ABS · ASA | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
-| Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA |
+| Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA · PETG |
 
 Process profiles exist at both 0.20mm and 0.16mm, so the counts above are per
-layer height — 26 process profiles in total. The specials are the exceptions:
+layer height — 27 process profiles in total. The specials are the exceptions:
 the K2 Plus figurines and fine-detail presets exist at 0.20mm only, and the Hi
 keyrings presets at a single layer height each — 0.12mm on the 0.4 nozzle,
 0.10mm on the 0.2 — and the Hi detail-text preset at 0.20mm only. The
-Ender-5 Max PLA preset also exists at 0.2mm only, because Creality ships no
-0.16mm stock preset for that printer to inherit.
+Ender-5 Max PLA and PETG presets also exist at 0.2mm only, because Creality
+ships no 0.16mm stock preset for that printer to inherit.
 
 Every printer has the same filament presets, with the same settings per
 material: PLA, PETG, ABS and ASA. The Hi has no ASA preset, because Creality
@@ -350,13 +350,17 @@ and nothing else, including the K2 Plus's 0.28 mm first layer, which suits the
 Ender-5 Max's 400 × 400 mm bed for the same reason. It leaves the support Z gap at
 the stock 0.2 mm until the printer is calibrated. Wall count is 3 against stock 2.
 
+The PETG process preset is identical to the PLA one, as on every other
+printer: PETG needs no process tuning of its own, only its own cooling. Pair it
+with `Generic PETG @Creality Ender-5 Max 0.4 nozzle - Calibrated`.
+
 The stock Ender-5 Max preset differs from the K2 Plus one underneath, and those
 differences still apply: 3000 mm/s² wall acceleration against 5000, a 0.55 mm
 first-layer line against 0.5, 80 mm/s first-layer infill against 105, and
 180 mm/s top surface against 200. The preset was written here rather than
-calibrated, so it hasn't been print-tested yet.
+calibrated, so neither preset has been print-tested yet.
 
-There's no 0.16mm variant, because Creality ships no 0.16mm stock preset for
+There are no 0.16mm variants, because Creality ships no 0.16mm stock preset for
 the Ender-5 Max. There's no Ender-5 Max printer preset in the repo yet.
 
 ## Keeping in sync with Creality Print
