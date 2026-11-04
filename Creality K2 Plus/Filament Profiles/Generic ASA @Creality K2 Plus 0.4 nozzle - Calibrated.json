@@ -15,6 +15,12 @@
     "during_print_exhaust_fan_speed": [
         "40"
     ],
+    "epoxy_resin_plate_temp": [
+        "105"
+    ],
+    "epoxy_resin_plate_temp_initial_layer": [
+        "110"
+    ],
     "fan_cooling_layer_time": [
         "30"
     ],
@@ -34,6 +40,12 @@
     "full_fan_speed_layer": [
         "5"
     ],
+    "hot_plate_temp": [
+        "105"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
     "inherits": "Generic ASA @Creality K2 Plus 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "Generic ASA @Creality K2 Plus 0.4 nozzle - Calibrated",
@@ -48,6 +60,9 @@
     ],
     "reduce_fan_stop_start_freq": [
         "0"
+    ],
+    "slow_down_layer_time": [
+        "12"
     ],
     "textured_plate_temp": [
         "105"
