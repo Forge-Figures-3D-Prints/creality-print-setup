@@ -4,10 +4,13 @@
         "5"
     ],
     "epoxy_resin_plate_temp": [
-        "55"
+        "65"
     ],
     "epoxy_resin_plate_temp_initial_layer": [
-        "60"
+        "70"
+    ],
+    "fan_max_speed": [
+        "100"
     ],
     "fan_min_speed": [
         "40"
@@ -19,14 +22,32 @@
     "full_fan_speed_layer": [
         "10"
     ],
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "70"
+    ],
     "inherits": "Generic PLA @Creality K1 Max 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "Generic PLA @Creality K1 Max 0.4 nozzle - Calibrated",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
     "overhang_fan_speed": [
         "75"
     ],
+    "slow_down_layer_time": [
+        "10"
+    ],
+    "textured_plate_temp": [
+        "65"
+    ],
     "textured_plate_temp_initial_layer": [
-        "55"
+        "70"
     ],
     "version": "26.8.29.18"
 }

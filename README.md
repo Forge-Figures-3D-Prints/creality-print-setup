@@ -20,9 +20,9 @@ Creality Print keeps user presets in an application-support folder that gets wip
 | Printer | Printer | Filament | Process |
 | --- | --- | --- | --- |
 | Creality Hi | — | PLA · PLA (0.2 nozzle) · PETG · ABS | PLA · PETG · ASA · PLA (keyrings, 0.4 and 0.2 nozzle) · PLA (detail text) |
-| Creality K1 Max | PLA · PETG · ASA | PLA · PETG · ABS | PLA · PETG · ASA |
-| Creality K2 Plus | Purge and wipe (every layer · 5th · 10th · 10th for SA ABS) · wipe only (every layer · 10th) | PLA · PETG · ASA · ABS | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
-| Creality Ender-5 Max | — | PLA | PLA |
+| Creality K1 Max | PLA · PETG · ASA | PLA · PETG · ABS · ASA | PLA · PETG · ASA |
+| Creality K2 Plus | Purge and wipe (every layer · 5th · 10th · 10th for SA ABS) · wipe only (every layer · 10th) | PLA · PETG · ABS · ASA | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
+| Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA |
 
 Process profiles exist at both 0.20mm and 0.16mm, so the counts above are per
 layer height — 26 process profiles in total. The specials are the exceptions:
@@ -32,12 +32,12 @@ keyrings presets at a single layer height each — 0.12mm on the 0.4 nozzle,
 Ender-5 Max PLA preset also exists at 0.2mm only, because Creality ships no
 0.16mm stock preset for that printer to inherit.
 
-The three ABS filament presets were written here, not saved from Creality
-Print after calibration. They adapt the K2 Plus ASA cooling to each machine but
-haven't been print-tested yet. The same goes for the K1 Max PLA and PETG
-filament presets, which carry the Hi's cooling for those materials across
-untested. There are no ABS process or printer presets. Use the ASA process
-preset for ABS parts.
+Every printer has the same filament presets, with the same settings per
+material: PLA, PETG, ABS and ASA. The Hi has no ASA preset, because Creality
+ships no stock Generic ASA for it to inherit. Use the Hi's ABS preset for ASA.
+See [Filament presets](#filament-presets) for the values and for which presets
+haven't been print-tested yet. There are no ABS process presets, so use the ASA
+process presets for ABS parts.
 
 A folder only appears where a preset was actually saved and calibrated; a dash means there's nothing worth keeping, not that it's missing. The Hi runs fine on the stock machine preset, so it doesn't have one here.
 
@@ -100,6 +100,58 @@ What stays per-printer or per-material:
   0.2 mm on the Hi and K1 Max
 - **Strength** — wall counts, shell layers and infill density, which vary by
   material
+
+### Filament presets
+
+Each material uses the same settings on every printer. Every value is written
+out explicitly, so it no longer depends on a stock preset that differs between
+machines.
+
+| | PLA | PETG | ABS | ASA |
+| --- | --- | --- | --- | --- |
+| Nozzle (all layers) | 220 °C | 250 °C | 250 °C | 255 °C |
+| Bed / first layer | 65 / 70 °C | 80 / 85 °C | 110 / 110 °C | 105 / 110 °C |
+| Part fan min–max | 40–100 % | 15–25 % | 0–20 % | 0–15 % |
+| Fan off for first | 5 layers | 5 layers | 5 layers | 5 layers |
+| Fan at full by layer | 10 | 10 | 5 | 5 |
+| Overhang fan | 75 % | 90 % | 35 % | 35 % |
+| Fan stop/start smoothing | stock | off | off | off |
+| Fan-cooling layer time | stock | 30 s | 30 s | 30 s |
+| Slow down layers under | 10 s | 12 s | 12 s | 12 s |
+| Max volumetric speed | stock | stock | stock | 12 mm³/s |
+| Chamber target | — | — | 55 °C | 45 °C |
+| Exhaust fan printing / finished | — | — | 20 / 100 % | 40 / 100 % |
+
+The bed temperature is set on the textured, smooth (hot) and epoxy-resin plates
+alike, so it applies whichever sheet is fitted. The cool plate is left at stock.
+
+The table is the target. A few values can't be the same on every machine, so
+they vary:
+
+- **Bed temperature is capped at what the bed can reach.** That's 100 °C on the
+  Hi, K1 Max and Ender-5 Max, so ABS and ASA run at 100 / 100 °C there. Only the
+  K2 Plus reaches the 105–110 °C targets
+- **Air filtration and the exhaust fan** are turned on only on the K1 Max and
+  K2 Plus, the two printers that have them. The chamber target only takes effect
+  on a printer with chamber control
+- **Max volumetric speed** stays at each printer's stock value for PLA, PETG
+  and ABS, because Creality tunes it per hotend: between 12 and 18 mm³/s
+  depending on printer and material. ASA is held at 12 mm³/s everywhere
+- **The Hi's 0.2 mm nozzle PLA preset** uses the same temperatures and cooling,
+  but keeps the small-nozzle limits from its `CR-PLA @Creality Hi 0.2 nozzle`
+  base: a 1 mm³/s volumetric limit and a 14 s layer-time slowdown
+
+The values come from the most-calibrated preset for each material. PLA and PETG
+come from the Hi, and ABS and ASA from the K2 Plus, where the purge-and-wipe
+presets were proven. On the other printers they replace earlier per-machine
+values: the K1 Max PLA's 55 / 60 °C bed, the K2 Plus PLA's 45 °C epoxy first
+layer, 20–30 % PETG fan on the K1 Max and K2 Plus, and a 0 % fan ceiling on the
+Hi ABS. The Ender-5 Max PLA nozzle moves from its stock 210 °C to 220 °C.
+
+The Ender-5 Max PETG, ABS and ASA presets and the K1 Max ASA preset were
+written here, not saved after calibration. None of the filament values have been
+print-tested on the K1 Max or Ender-5 Max. Watch the first ABS and ASA prints on
+the open-frame Hi and Ender-5 Max for warping.
 
 ### Creality Hi
 
@@ -170,32 +222,6 @@ material.
   layer of a large part may flare slightly. Written here rather than calibrated,
   so it is untested.
 
-The filament preset `Generic PETG @Creality Hi 0.4 nozzle - Calibrated` turns cooling right down: 20–30 % fan, off entirely for the first 5 layers, no fan stop/start smoothing. That's what keeps layer adhesion and stops warping on PETG.
-
-`Generic PLA @Creality Hi 0.4 nozzle - Calibrated` eases cooling off rather than
-killing it: 40 % minimum fan reaching full by layer 10, off for the first 5
-layers, overhangs at 75 % instead of 100 %, and the epoxy-resin-plate first
-layer at 65 °C. This is the preset the K2 Plus PLA one was derived from.
-
-`Generic PLA @Creality Hi 0.2 nozzle - Calibrated` carries that same cooling
-and 65 °C plate onto the 0.2 mm nozzle. Creality ships no Generic PLA for the
-Hi's 0.2 mm nozzle, so it inherits `CR-PLA @Creality Hi 0.2 nozzle` and relabels
-the vendor as Generic. That base supplies the small-nozzle tuning: a 1 mm³/s
-volumetric limit, 0.95 flow, pressure advance on, and layer-time slowdown at
-14 s down to 10 mm/s. Keep an eye on the fan-off first 5 layers. At the 0.1 mm
-or finer layers a 0.2 mm nozzle runs, that's only about half the height it
-covers on the 0.4. It needs the `Creality Hi 0.2 nozzle` printer added in
-Creality Print to show up, and it was written here rather than calibrated, so
-it hasn't been print-tested yet.
-
-`Generic ABS @Creality Hi 0.4 nozzle - Calibrated` takes the K2 Plus ASA
-cooling: 0–25 % fan instead of stock 40–70 %, off for the first 5 layers and
-reaching its ceiling by layer 5, and overhangs at 35 % rather than 80 %. Stock
-Hi ABS already has fan stop/start smoothing off. The epoxy-resin-plate first
-layer is 95 °C, the Hi's usual 5 °C over stock. The Hi has no air filtration,
-so the ASA preset's exhaust and filtration settings are left out. The Hi is also
-the only open-frame printer of the three, so it is the most prone to ABS warping.
-
 ### Creality K1 Max
 
 The printer presets exist **only to carry a per-material Z offset** — everything else is identical to the stock `Creality K1 Max 0.4 nozzle`:
@@ -219,49 +245,6 @@ Process presets inherit `0.20mm Standard @Creality K1 Max 0.4 nozzle`, all at 3 
 - **PLA** — 5 bottom shell layers
 - **PETG** — nothing beyond the shared baseline
 - **ASA** — the heavily tuned one, and the source of the baseline's surface extras. 4 walls, 25 % infill, a 0.21 mm support Z gap, elephant foot and XY hole compensation. Speed, acceleration and jerk are stock like every other profile; its former hand-tuned ladder (120 mm/s outer wall at 2500, a 30 mm/s first layer at 500, 40 / 25 / 20 mm/s overhangs, 400 mm/s travel) is recoverable from commit `fd470b1` if ASA first layers or overhangs suffer without it
-
-`Generic PLA @Creality K1 Max 0.4 nozzle - Calibrated` carries the Hi's PLA
-cooling unchanged: 40 % minimum fan reaching full by layer 10, off for the first
-5 layers, and overhangs at 75 % instead of stock 100 %. Those are absolute
-percentages, so they move across machines untouched, and the fan ceiling is left
-at the stock 100 %.
-
-Its first-layer plate bump is the one value that could not be translated
-literally. The Hi and K2 Plus presets both bump
-`epoxy_resin_plate_temp_initial_layer`, but the K1 Max has no epoxy-resin plate
-— stock reports it as 0 °C on both PLA and ABS. Its three real plate types
-(hot, textured and cool) all sit at 50 °C stock for PLA, so the +5 °C goes on
-the textured plate, the one the K1 Max ships with, at 55 °C. Swap the key to
-`hot_plate_temp_initial_layer` or `cool_plate_temp_initial_layer` if you print
-PLA on a different sheet; the value is 55 either way. Like the other PLA
-presets it leaves air filtration alone.
-
-`Generic PETG @Creality K1 Max 0.4 nozzle - Calibrated` is the Hi PETG preset
-moved across, the same way the K2 Plus one was: 20–30 % fan against stock
-40–90 %, off for the first 5 layers and at its ceiling by layer 5, and no fan
-stop/start smoothing. Those fan figures are absolute percentages, so they
-transfer unchanged, and overhangs are left at the stock 100 %, as on the Hi.
-
-Its first-layer bump goes on the textured plate at 75 °C, following the Hi's
-+5 °C over stock rather than its literal 85 °C, since the K1 Max starts from
-70 °C there. Unlike PLA and ABS the K1 Max does report an epoxy-resin plate for
-PETG, at the same 70 °C, but the bump goes on the textured plate anyway — that
-is the sheet the machine ships with. Swap the key to
-`epoxy_resin_plate_temp_initial_layer` or `hot_plate_temp_initial_layer` if you
-print PETG on a different sheet; both sit at 70 °C stock too, so the value is 75
-on any of the three. The cool plate is the odd one out, at 60 °C stock, so use
-65 in `cool_plate_temp_initial_layer` there. Like the other PETG presets it
-leaves air filtration alone. PETG already has its own printer preset for the
-0.175 mm Z offset and process presets at both layer heights, so this completes
-the set.
-
-`Generic ABS @Creality K1 Max 0.4 nozzle - Calibrated` carries the K2 Plus ASA
-regime unchanged: 0–25 % part cooling instead of stock 10–60 %, off for the
-first 5 layers and at its ceiling by layer 5, no fan stop/start smoothing, and
-overhangs at 35 % rather than 80 %. Air filtration is on, with the exhaust fan
-at 20 % while printing and 100 % once finished. Plate temperature stays at the
-stock 100 °C, the K1 Max bed's maximum, so it has no first-layer bump. There's
-no ABS printer preset, so ABS has no Z offset of its own yet.
 
 ### Creality K2 Plus
 
@@ -357,46 +340,6 @@ from the Hi `ASA or ABS` preset.
 These carry the shared baseline above, but its values were measured on the Hi
 rather than on a K2 Plus, so they are a starting point rather than proven.
 
-The filament preset `Generic PLA @Creality K2 Plus 0.4 nozzle - Calibrated`
-carries the same cooling regime as the Hi's PLA preset — 40 % minimum fan
-ramping to full by layer 10, fan off for the first 5 layers, overhangs at 75 %
-rather than 100 %. Those are absolute fan values, so they transfer between
-machines unchanged. The epoxy-resin-plate first layer is 45 °C, following the
-Hi's +5 °C over stock rather than its literal 65 °C, since the K2 Plus starts
-from a 40 °C stock value for that plate. The K2 Plus's extra cooling hardware —
-auxiliary fan, chamber temperature control, the special-area CDS fan — is left
-at stock.
-
-`Generic PETG @Creality K2 Plus 0.4 nozzle - Calibrated` is the Hi PETG preset
-moved across: 20–30 % fan against stock 40–80 %, off for the first 5 layers and
-at its ceiling by layer 5, and no fan stop/start smoothing. Those fan figures are
-absolute percentages, so they transfer unchanged. The epoxy-resin-plate first
-layer is 65 °C, following the Hi's +5 °C over stock rather than its literal
-85 °C, since the K2 Plus starts from a 60 °C stock value for that plate. Set
-`textured_plate_temp_initial_layer` to 75 instead if you run PETG on the
-textured plate, as the K2 Plus ASA and ABS presets do. Like the PLA preset it
-leaves the K2 Plus's auxiliary fan, chamber control and CDS fan at stock, and
-does not touch air filtration.
-
-`Generic ASA @Creality K2 Plus 0.4 nozzle - Calibrated` takes the Hi PETG
-approach further and all but kills part cooling: 0–25 % fan instead of stock
-10–80 %, off for the first 5 layers and reaching its ceiling by layer 5, no fan
-stop/start smoothing, and overhangs at 35 % rather than 80 %. The fan-cooling
-layer time drops from 40 s to 30 s so the fan kicks in less often on small
-layers. The textured-plate first layer is 95 °C, 5 °C over stock. Unlike the PLA
-preset it does touch the enclosure: air filtration is on, and the exhaust fan
-runs at 20 % during the print instead of 60 %, to keep the chamber warm, then
-100 % instead of 80 % once it finishes to clear the fumes. Chamber temperature
-itself stays at the stock 50 °C.
-
-`Generic ABS @Creality K2 Plus 0.4 nozzle - Calibrated` is that ASA preset
-applied to ABS. It has the same 0–25 % fan (stock 10–60 %), fan-off first 5
-layers, no stop/start smoothing, 35 % overhangs, air filtration, and 20 % / 100 %
-exhaust. The textured-plate first layer is 105 °C, again 5 °C over stock, which
-the K2 Plus bed can reach. The fan-cooling layer time isn't overridden because
-stock ABS already uses the 30 s the ASA preset sets. Chamber temperature stays
-at the stock 50 °C.
-
 ### Creality Ender-5 Max
 
 The PLA process preset is the K2 Plus 0.20mm PLA preset moved across
@@ -415,15 +358,6 @@ calibrated, so it hasn't been print-tested yet.
 
 There's no 0.16mm variant, because Creality ships no 0.16mm stock preset for
 the Ender-5 Max. There's no Ender-5 Max printer preset in the repo yet.
-
-`Generic PLA @Creality Ender-5 Max 0.4 nozzle - Calibrated` was saved from
-Creality Print, not written here. It uses the same PLA cooling as the Hi, K1 Max
-and K2 Plus presets: 40 % minimum fan reaching full by layer 10 (stock is 100 %
-from the start), off for the first 5 layers instead of 1, and overhangs at 75 %
-instead of 100 %. The epoxy-resin-plate first layer is 60 °C, 5 °C over stock.
-That is the plate the Ender-5 Max ships with, so the bump goes there rather than
-on the textured plate. It is the one PLA preset that also changes the layer-time
-slowdown: printing slows on layers faster than 10 s, against a stock 12 s.
 
 ## Keeping in sync with Creality Print
 
