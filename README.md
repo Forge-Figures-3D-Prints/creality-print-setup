@@ -51,46 +51,71 @@ stock presets, so its layer-height adjustments — more bottom and top shell
 layers, faster bridging and infill — still apply underneath. Only the settings
 listed below are overridden.
 
-Common ground across every printer: gyroid sparse infill, organic tree
-(auto) supports at a 45° threshold with small overhangs kept rather than pruned,
-an outer-only brim at a 0.13 mm object gap, a back seam, and a shared support
-clearance of 0.5 mm XY with a rectilinear interface at 0.7 mm spacing. Supports
-are enabled in every profile, so turn them off per-model when they aren't
-wanted.
+### Shared quality baseline
 
-Supports build from the plate only — none are generated resting on the model
-itself. That keeps upper surfaces unmarked, at the cost of leaving mid-air
-overhangs above the model body unsupported; turn it off per-model for parts
-that need internal support.
-
-Every process profile is also tuned for fine detail, such as relief coins and
-small raised text:
+Every process preset on every printer carries the same quality baseline. The
+standard presets carry all of it. The special presets (Hi keyrings and detail
+text, K2 Plus figurines and fine detail) carry it underneath their own
+deliberate overrides.
 
 - **Walls** — Arachne walls and a precise outer wall keep thin raised lines as
-  walls instead of gap fill, and the outer wall line width drops from 0.42 to
-  0.38 mm so the nozzle traces tighter curves and sharper corners
+  walls instead of gap fill. On the 0.4 nozzle the outer wall line width drops
+  from 0.42 to 0.38 mm, so the nozzle traces tighter curves and sharper corners
+- **Surface** — back seam, monotonic top surface, a wipe before each outer wall
+  so the seam starts clean, and slowdown for curled perimeters plus an extra
+  perimeter on overhangs so overhang edges stay crisp
 - **Travel** — avoid crossing walls, so the nozzle routes around finished
   detail instead of dragging across it and stringing between raised features
+- **Infill** — gyroid
+- **Supports** — enabled, organic tree (auto) at a 45° threshold, small
+  overhangs kept rather than pruned, built from the plate only, 0.5 mm XY
+  clearance, and a rectilinear interface at 0.7 mm spacing with a 0.15 mm²
+  minimum area
+- **Adhesion** — outer-only brim at a 0.13 mm object gap. ASA and ABS presets
+  instead use a 15 mm outer-only brim touching the part against warping. The
+  raft first layer is 100 % dense and expanded 5 mm, which only applies when a
+  raft is turned on per-model
+
+Supports are on and limited to the plate, which keeps upper surfaces unmarked.
+The cost is that mid-air overhangs above the model body are left unsupported.
+Turn supports off, or turn plate-only off, per-model as needed.
+
+Monotonic tops, the outer-wall wipe, the curled-perimeter slowdown and extra
+overhang perimeters came from the K1 Max ASA preset. They were carried to every
+other preset here rather than calibrated on each printer, so watch the first
+prints on the Hi, K2 Plus and Ender-5 Max.
 
 Speed, acceleration and jerk are left at Creality's stock values in every
-profile, the K1 Max ASA included — the sole exception is the K2 Plus ASA
-fine-detail preset and the Hi keyrings and detail-text presets, which slow walls and infill
-deliberately. Use the 0.16mm
+standard preset, the K1 Max ASA included. The exceptions are the K2 Plus ASA
+fine-detail preset, the Hi keyrings and detail-text presets, and the Hi
+`ASA or ABS` preset, which slow walls and infill deliberately. Use the 0.16mm
 variants for the finest relief work.
 
-What stays per-printer is the support Z gap — 0.23 mm on the Hi and K1 Max,
-0.25 mm on the K2 Plus — along with wall counts and infill density.
+What stays per-printer or per-material:
+
+- **Support Z gap** — 0.23 mm on the Hi and K1 Max (the K1 Max ASA keeps its
+  calibrated 0.21 mm), 0.25 mm on the K2 Plus, and stock on the uncalibrated
+  Ender-5 Max
+- **First layer** — 0.28 mm on the large-bed K2 Plus and Ender-5 Max, stock
+  0.2 mm on the Hi and K1 Max
+- **Strength** — wall counts, shell layers and infill density, which vary by
+  material
 
 ### Creality Hi
 
-Process presets inherit `0.20mm Standard @Creality Hi 0.4 nozzle`. All three use an outer-only brim and a 100 % raft first layer, and leave line widths other than the outer wall at stock.
+Process presets inherit `0.20mm Standard @Creality Hi 0.4 nozzle` and carry
+the shared baseline, leaving line widths other than the outer wall at stock.
+All share the 0.23 mm support Z gap, so supports release cleanly on any
+material.
 
-- **PLA** — 3 walls
+- **PLA** — 3 walls. The 0.20mm preset also uses 3 top and bottom support
+  interface layers
 - **PETG** — 3 walls
 - **ASA** — 6 walls and 40 % infill for strength
-
-All three share the 0.23 mm support Z gap, so supports release cleanly on any
-material.
+- **ASA or ABS** — 0.20mm only. 3 walls, 12 % infill, a 0.28 mm first layer at
+  25 mm/s (45 mm/s infill), the first 3 layers slowed, and slower walls and
+  infill: 100 mm/s outer wall at 3000 mm/s², 150 mm/s inner walls and solid
+  infill, 180 mm/s sparse infill, 120 mm/s gap fill and 100 mm/s top surface
 
 - **PLA (keyrings)** — 0.12mm only, inheriting `0.12mm Standard @Creality Hi
   0.4 nozzle`, for flat keyrings carrying small raised text. It departs from
@@ -189,11 +214,11 @@ All three declare a 300 × 295 mm printable area rather than the nominal
 preset, so trimming the printable area keeps the slicer from placing parts
 where they cannot be printed.
 
-Process presets inherit `0.20mm Standard @Creality K1 Max 0.4 nozzle`, all at 3 walls with a 0.5 mm support XY distance and Z-overrides-XY spacing — except ASA:
+Process presets inherit `0.20mm Standard @Creality K1 Max 0.4 nozzle`, all at 3 walls with the shared baseline and the 0.23 mm support Z gap — except ASA:
 
 - **PLA** — 5 bottom shell layers
-- **PETG** — 10 mm outer brim, 0.23 mm support Z gap
-- **ASA** — the heavily tuned one. 4 walls, 25 % infill, monotonic top surface, a 0.21 mm support Z gap, slowdown for curled perimeters, elephant foot and XY hole compensation. Speed, acceleration and jerk are stock like every other profile; its former hand-tuned ladder (120 mm/s outer wall at 2500, a 30 mm/s first layer at 500, 40 / 25 / 20 mm/s overhangs, 400 mm/s travel) is recoverable from commit `fd470b1` if ASA first layers or overhangs suffer without it
+- **PETG** — nothing beyond the shared baseline
+- **ASA** — the heavily tuned one, and the source of the baseline's surface extras. 4 walls, 25 % infill, a 0.21 mm support Z gap, elephant foot and XY hole compensation. Speed, acceleration and jerk are stock like every other profile; its former hand-tuned ladder (120 mm/s outer wall at 2500, a 30 mm/s first layer at 500, 40 / 25 / 20 mm/s overhangs, 400 mm/s travel) is recoverable from commit `fd470b1` if ASA first layers or overhangs suffer without it
 
 `Generic PLA @Creality K1 Max 0.4 nozzle - Calibrated` carries the Hi's PLA
 cooling unchanged: 40 % minimum fan reaching full by layer 10, off for the first
@@ -241,8 +266,7 @@ no ABS printer preset, so ABS has no Z offset of its own yet.
 ### Creality K2 Plus
 
 Process presets inherit `0.20mm Standard @Creality K2 Plus 0.4 nozzle`, all at
-3 walls. The PETG and ASA presets carry the 0.25 mm support Z gap; the PLA pair
-does not set it and so runs at the stock 0.2 mm.
+3 walls with the shared baseline and the 0.25 mm support Z gap.
 
 Six printer presets exist to stop ASA clogging the nozzle on long prints, and
 they worked: ASA had been failing at random points hours in, and stopped once
@@ -297,17 +321,13 @@ Two things to preserve when editing it:
 
 Every K2 Plus process preset, figurines included, prints a 0.28 mm first layer
 instead of the stock 0.2 mm, for better grip and more tolerance of an uneven
-plate across its large bed. The Hi and K1 Max stay at the stock 0.2 mm.
+plate across its large bed. The Hi and K1 Max stay at the stock 0.2 mm, apart
+from the Hi `ASA or ABS` preset.
 
 - **PLA** — nothing beyond the shared baseline
-- **PETG** — the shared baseline plus the 0.25 mm support Z gap, and otherwise
-  identical to the PLA pair. Derived from the Hi PETG process presets, which are
-  themselves byte-identical to the Hi PLA ones: PETG needs no process tuning of
-  its own on either machine, only its own cooling. The Hi's 100 % raft first
-  layer is left out, as on every K2 Plus preset but the figurines one
-- **ASA** — 5 interface top layers. The 0.20mm preset alone also turns
-  supports off and uses a 10 mm outer brim touching the part (no object gap);
-  the 0.16mm preset keeps the shared support and brim baseline.
+- **PETG** — identical to the PLA pair: PETG needs no process tuning of its
+  own, only its own cooling
+- **ASA** — 5 interface top layers, plus the shared ASA brim.
 - **PLA (figurines)** — 0.20mm only. It replaces an earlier miniatures preset
   (still in git history) and starts from the same place — 5 % adaptive cubic
   infill, hybrid tree supports — but aims at a clean support interface rather
@@ -317,8 +337,8 @@ plate across its large bed. The Hi and K1 Max stay at the stock 0.2 mm.
   0.15 mm² minimum interface area and a 0.5 mm XY gap to the part. Branches are
   single-walled, 5 mm across at 10 mm spacing over a rectilinear-grid base, and
   small overhangs are supported rather than skipped. Elsewhere it forces the
-  seam to the back, adds an outer-only brim with a 0.13 mm object gap, and is
-  the one K2 Plus preset carrying a 100 % raft first layer, expanded 5 mm.
+  seam to the back, adds an outer-only brim with a 0.13 mm object gap, and
+  carries the shared 100 % raft first layer, expanded 5 mm.
   Outer walls are precise at 0.38 mm line width, with crossing walls reduced.
 - **ASA (fine detail)** — 0.20mm only, derived from the 0.12mm Fine Detail
   preset by dropping its layer-height overrides. It is the one profile that
@@ -384,8 +404,8 @@ unchanged, retargeted to inherit `0.2mm Standard @Creality Ender-5 Max 0.4
 nozzle`. Creality spells that stock preset `0.2mm` rather than `0.20mm`, so the
 calibrated preset keeps the same spelling. It carries the shared baseline above
 and nothing else, including the K2 Plus's 0.28 mm first layer, which suits the
-Ender-5 Max's 400 × 400 mm bed for the same reason. Like the K2 Plus PLA pair it
-leaves the support Z gap at the stock 0.2 mm. Wall count is 3 against stock 2.
+Ender-5 Max's 400 × 400 mm bed for the same reason. It leaves the support Z gap at
+the stock 0.2 mm until the printer is calibrated. Wall count is 3 against stock 2.
 
 The stock Ender-5 Max preset differs from the K2 Plus one underneath, and those
 differences still apply: 3000 mm/s² wall acceleration against 5000, a 0.55 mm
