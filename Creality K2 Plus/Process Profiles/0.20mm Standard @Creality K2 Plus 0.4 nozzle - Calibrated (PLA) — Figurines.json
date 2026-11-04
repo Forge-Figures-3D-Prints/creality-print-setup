@@ -3,6 +3,7 @@
     "brim_object_gap": "0.13",
     "brim_type": "outer_only",
     "enable_support": "1",
+    "extra_perimeters_on_overhangs": "1",
     "from": "User",
     "inherits": "0.20mm Standard @Creality K2 Plus 0.4 nozzle",
     "initial_layer_print_height": "0.28",
@@ -15,6 +16,7 @@
     "raft_first_layer_expansion": "5",
     "reduce_crossing_wall": "1",
     "seam_position": "back",
+    "slowdown_for_curled_perimeters": "1",
     "sparse_infill_density": "5%",
     "sparse_infill_pattern": "adaptivecubic",
     "support_base_pattern_tree": "rectilinear-grid",
@@ -26,11 +28,14 @@
     "support_remove_small_overhang": "0",
     "support_style": "tree_hybrid",
     "support_threshold_angle": "45",
+    "support_top_z_distance": "0.25",
     "support_type": "tree(auto)",
+    "top_surface_pattern": "monotonic",
     "tree_support_branch_diameter": "5",
     "tree_support_branch_distance": "10",
     "tree_support_wall_count_tree": "1",
     "version": "26.8.4.20",
     "wall_generator": "arachne",
-    "wall_loops": "3"
+    "wall_loops": "3",
+    "wipe_before_external_loop": "1"
 }
