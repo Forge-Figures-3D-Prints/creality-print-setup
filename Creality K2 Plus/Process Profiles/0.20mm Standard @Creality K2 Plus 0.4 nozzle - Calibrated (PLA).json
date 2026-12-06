@@ -9,7 +9,9 @@
     "initial_layer_print_height": "0.28",
     "is_custom_defined": "0",
     "name": "0.20mm Standard @Creality K2 Plus 0.4 nozzle - Calibrated (PLA)",
-    "outer_wall_line_width": "0.38",
+    "outer_wall_line_width": [
+        "0.38"
+    ],
     "precise_outer_wall": "1",
     "print_settings_id": "0.20mm Standard @Creality K2 Plus 0.4 nozzle - Calibrated (PLA)",
     "raft_first_layer_density": "100%",
@@ -22,11 +24,9 @@
     "support_interface_pattern": "rectilinear",
     "support_interface_spacing": "0.7",
     "support_object_xy_distance": "0.5",
-    "support_on_build_plate_only": "1",
     "support_remove_small_overhang": "0",
-    "support_style": "organic",
+    "support_style": "tree_hybrid",
     "support_threshold_angle": "45",
-    "support_top_z_distance": "0.25",
     "support_type": "tree(auto)",
     "top_surface_pattern": "monotonic",
     "version": "26.8.4.20",

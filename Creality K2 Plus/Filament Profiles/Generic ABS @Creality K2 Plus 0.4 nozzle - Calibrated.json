@@ -21,11 +21,8 @@
     "epoxy_resin_plate_temp_initial_layer": [
         "110"
     ],
-    "fan_cooling_layer_time": [
-        "30"
-    ],
     "fan_max_speed": [
-        "20"
+        "0"
     ],
     "fan_min_speed": [
         "0"
@@ -57,9 +54,6 @@
     ],
     "reduce_fan_stop_start_freq": [
         "0"
-    ],
-    "slow_down_layer_time": [
-        "12"
     ],
     "textured_plate_temp": [
         "110"

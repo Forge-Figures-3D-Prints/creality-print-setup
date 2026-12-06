@@ -4,7 +4,7 @@
     ],
     "base_id": "GFSA04",
     "chamber_temperature": [
-        "45"
+        "60"
     ],
     "close_fan_the_first_x_layers": [
         "5"
@@ -16,16 +16,16 @@
         "40"
     ],
     "epoxy_resin_plate_temp": [
-        "105"
+        "110"
     ],
     "epoxy_resin_plate_temp_initial_layer": [
-        "110"
+        "105"
     ],
     "fan_cooling_layer_time": [
         "30"
     ],
     "fan_max_speed": [
-        "15"
+        "0"
     ],
     "fan_min_speed": [
         "0"
@@ -65,10 +65,10 @@
         "12"
     ],
     "textured_plate_temp": [
-        "105"
+        "110"
     ],
     "textured_plate_temp_initial_layer": [
-        "110"
+        "105"
     ],
     "version": "26.8.29.18"
 }
