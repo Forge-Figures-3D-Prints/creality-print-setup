@@ -109,7 +109,7 @@ machines.
 
 | | PLA | PETG | ABS | ASA |
 | --- | --- | --- | --- | --- |
-| Nozzle (all layers) | 220 °C | 250 °C | 250 °C | 255 °C |
+| Nozzle (all layers) | 220 °C | 240 °C | 250 °C | 255 °C |
 | Bed / first layer | 65 / 70 °C | 80 / 85 °C | 110 / 110 °C | 105 / 110 °C |
 | Part fan min–max | 40–100 % | 15–25 % | 0–20 % | 0–15 % |
 | Fan off for first | 5 layers | 5 layers | 5 layers | 5 layers |

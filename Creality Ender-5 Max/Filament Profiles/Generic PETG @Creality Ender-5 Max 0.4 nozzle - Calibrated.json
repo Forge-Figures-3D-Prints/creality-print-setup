@@ -35,10 +35,10 @@
     "is_custom_defined": "0",
     "name": "Generic PETG @Creality Ender-5 Max 0.4 nozzle - Calibrated",
     "nozzle_temperature": [
-        "250"
+        "240"
     ],
     "nozzle_temperature_initial_layer": [
-        "250"
+        "240"
     ],
     "overhang_fan_speed": [
         "90"
