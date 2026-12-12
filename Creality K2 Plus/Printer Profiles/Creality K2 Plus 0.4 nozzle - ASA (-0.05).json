@@ -1,0 +1,10 @@
+{
+    "base_id": "037706",
+    "from": "User",
+    "inherits": "Creality K2 Plus 0.4 nozzle",
+    "is_custom_defined": "0",
+    "name": "Creality K2 Plus 0.4 nozzle - ASA (-0.05)",
+    "printer_settings_id": "Creality K2 Plus 0.4 nozzle - ASA (-0.05)",
+    "version": "26.11.13.15",
+    "z_offset": "-0.05"
+}

@@ -21,7 +21,7 @@ Creality Print keeps user presets in an application-support folder that gets wip
 | --- | --- | --- | --- |
 | Creality Hi | — | PLA · PLA (0.2 nozzle) · PETG · ABS | PLA · PETG · ASA · PLA (keyrings, 0.4 and 0.2 nozzle) · PLA (detail text) |
 | Creality K1 Max | PLA · PETG · ASA | PLA · PETG · ABS · ASA | PLA · PETG · ASA |
-| Creality K2 Plus | Purge and wipe (every layer · 5th · 10th · 10th for SA ABS) · wipe only (every layer · 10th) | PLA · PETG · ABS · ASA | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
+| Creality K2 Plus | ASA (−0.05 mm Z offset) · purge and wipe (every layer · 5th · 10th) · wipe only (every layer · 10th) | PLA · PETG · ABS · ASA | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
 | Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA · PETG |
 
 Process profiles exist at both 0.20mm and 0.16mm, so the counts above are per
@@ -251,7 +251,7 @@ Process presets inherit `0.20mm Standard @Creality K1 Max 0.4 nozzle`, all at 3 
 Process presets inherit `0.20mm Standard @Creality K2 Plus 0.4 nozzle`, all at
 3 walls with the shared baseline and the 0.25 mm support Z gap.
 
-Six printer presets exist to stop ASA clogging the nozzle on long prints, and
+Five printer presets exist to stop ASA clogging the nozzle on long prints, and
 they worked: ASA had been failing at random points hours in, and stopped once
 this was in use. Each is identical to the stock `Creality K2 Plus 0.4 nozzle`
 apart from layer-change G-code that parks at the rear chute, purges, runs the
@@ -265,7 +265,6 @@ prints that don't need it every layer:
 | `- Purge and Wipe Nozzle After Each Layer` | every layer but the first | 20 mm | ~30 g, ~2.5 h |
 | `- Purge & Wipe Nozzle Every 5th Layer` | every 5th layer | 20 mm | ~6 g, ~30 min |
 | `- Purge & Wipe Nozzle Every 10th Layer` | every 10th layer | 20 mm | ~3 g, ~15 min |
-| `- Purge & Wipe Nozzle Every 10th Layer — SA Filament ABS` | every 10th layer | 20 mm | ~3 g, ~15 min |
 | `- Wipe Nozzle Only` | every layer but the first | none | no filament, ~35 min |
 | `- Wipe Nozzle Only At Every 10th Layer` | every 10th layer | none | no filament, ~4 min |
 
@@ -275,8 +274,8 @@ tail leaves a drooping strand that anchors there, rather than one that springs
 back up with the nozzle. The part fan then runs flat out for 8 s to harden it
 before the wipe. Wipe-only skips all of that and just cleans the tip.
 
-The `SA Filament ABS` preset is the `Every 10th Layer` one with a 0.1 mm
-Z offset, for SA Filament ABS.
+The `- ASA (-0.05)` preset is the stock `Creality K2 Plus 0.4 nozzle` with only
+a −0.05 mm Z offset, for ASA. It has no purge or wipe G-code.
 
 The time and filament figures are worked out from the G-code, not measured —
 roughly 18 s per purge-and-wipe, on 1.75 mm PLA.
