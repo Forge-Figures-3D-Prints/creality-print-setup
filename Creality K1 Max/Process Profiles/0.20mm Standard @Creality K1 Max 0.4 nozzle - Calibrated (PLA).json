@@ -1,8 +1,9 @@
 {
     "base_id": "GP004",
     "bottom_shell_layers": "5",
-    "brim_object_gap": "0.13",
+    "brim_object_gap": "0.1",
     "brim_type": "outer_only",
+    "brim_width": "5",
     "enable_support": "1",
     "extra_perimeters_on_overhangs": "1",
     "from": "User",
