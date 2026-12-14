@@ -71,7 +71,8 @@ deliberate overrides.
   overhangs kept rather than pruned, built from the plate only, 0.5 mm XY
   clearance, and a rectilinear interface at 0.7 mm spacing with a 0.15 mm²
   minimum area
-- **Adhesion** — outer-only brim at a 0.13 mm object gap. ASA and ABS presets
+- **Adhesion** — PLA and PETG presets use a 5 mm outer-only brim at a 0.1 mm
+  object gap, so it holds the part but snaps off cleanly. ASA and ABS presets
   instead use a 15 mm outer-only brim touching the part against warping. The
   raft first layer is 100 % dense and expanded 5 mm, which only applies when a
   raft is turned on per-model
@@ -137,6 +138,11 @@ they vary:
 - **Max volumetric speed** stays at each printer's stock value for PLA, PETG
   and ABS, because Creality tunes it per hotend: between 12 and 18 mm³/s
   depending on printer and material. ASA is held at 12 mm³/s everywhere
+- **The K2 Plus PETG preset** is the one filament preset calibrated past the
+  table. Its flow ratio is 0.9975, from a flow calibration on that printer;
+  every other preset keeps the stock flow ratio. It also turns chamber
+  temperature control off explicitly, and leaves the overhang fan and
+  fan-cooling layer time at the K2 Plus stock values instead of 90 % and 30 s
 - **The Hi's 0.2 mm nozzle PLA preset** uses the same temperatures and cooling,
   but keeps the small-nozzle limits from its `CR-PLA @Creality Hi 0.2 nozzle`
   base: a 1 mm³/s volumetric limit and a 14 s layer-time slowdown
@@ -182,8 +188,8 @@ material.
   rather than dropping them. Top surfaces are ironed, which flattens both the
   background face and the tops of the letters; set ironing back to none if
   letter edges start to blob. It keeps 3 walls for a strong ring hole, gyroid
-  infill, the back seam, avoid-crossing-walls and the outer-only brim at a
-  0.13 mm gap. Acceleration, jerk, the 0.2 mm first layer and elephant foot
+  infill, the back seam, avoid-crossing-walls and the shared 5 mm outer-only
+  brim at a 0.1 mm gap. Acceleration, jerk, the 0.2 mm first layer and elephant foot
   compensation stay stock. Written here rather than saved after calibration,
   so it hasn't been print-tested yet.
 - **PLA (keyrings, 0.2 nozzle)** — the same idea on the 0.2 mm nozzle, for text
@@ -194,17 +200,18 @@ material.
   top it slows the outer wall to 40 mm/s and perimeters under 6 mm to 20 mm/s,
   and carries the same Arachne walls, 62.5 % bead and 15 % feature minimums,
   top ironing (spacing tightened to 0.1 mm for the narrower line), gyroid infill,
-  back seam, avoid-crossing-walls and outer-only brim at 0.13 mm. The first
+  back seam, avoid-crossing-walls and the 5 mm outer-only brim at 0.1 mm. The first
   layer goes from stock 0.1 mm to 0.15 mm, because a 0.1 mm first layer on the
   open-frame Hi leaves almost no tolerance for an uneven plate. Line widths and
   wall count stay stock. Also untested.
 - **PLA (detail text)** — 0.20mm only, built from the saved Creality Print
   copy of the 0.20mm PLA preset, for small text and fine lettering, above all
   text that sits on the first layer. That app copy has moved on from the one
-  backed up here. It uses a 10 mm brim touching the part, adaptive cubic infill,
-  hybrid tree supports with 3 top and bottom interface layers, and the stock
-  support Z gap. Supports are not limited to the plate. The detail-text preset
-  keeps all of that.
+  backed up here. It uses adaptive cubic infill, hybrid tree supports with 3
+  top and bottom interface layers, and the stock support Z gap. Supports are
+  not limited to the plate. The detail-text preset keeps all of that. Its brim
+  was 10 mm touching the part, and now matches the other PLA presets: 5 mm
+  outer-only at a 0.1 mm gap.
   The other Hi presets leave three stock first-layer values that damage thin
   strokes: 0.15 mm elephant foot compensation shrinks every first-layer outline
   by that much on each side, a 0.5 mm first-layer line is too wide for them, and
@@ -319,7 +326,7 @@ from the Hi `ASA or ABS` preset.
   0.15 mm² minimum interface area and a 0.5 mm XY gap to the part. Branches are
   single-walled, 5 mm across at 10 mm spacing over a rectilinear-grid base, and
   small overhangs are supported rather than skipped. Elsewhere it forces the
-  seam to the back, adds an outer-only brim with a 0.13 mm object gap, and
+  seam to the back, uses the shared 5 mm outer-only brim at a 0.1 mm gap, and
   carries the shared 100 % raft first layer, expanded 5 mm.
   Outer walls are precise at 0.38 mm line width, with crossing walls reduced.
 - **ASA (fine detail)** — 0.20mm only, derived from the 0.12mm Fine Detail
