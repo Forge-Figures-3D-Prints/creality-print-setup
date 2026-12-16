@@ -144,7 +144,6 @@ machines.
 | Fan-cooling layer time | stock | 30 s | 30 s | 30 s |
 | Slow down layers under | 10 s | 12 s | 12 s | 12 s |
 | Max volumetric speed | stock | stock | stock | 12 mm³/s |
-| Print speed | 100 % | 100 % | 50 % | 50 % |
 | Chamber target | — | — | 55 °C | 45 °C |
 | Exhaust fan printing / finished | — | — | 20 / 100 % | 40 / 100 % |
 
@@ -161,14 +160,6 @@ they vary:
 - **Air filtration and the exhaust fan** are turned on only on the K1 Max and
   K2 Plus, the two printers that have them. The chamber target only takes effect
   on a printer with chamber control
-- **ABS and ASA print at half speed** on every printer. The filament start
-  G-code sends `M220 S50`, so the firmware runs every move — walls, infill and
-  travel — at 50 % of whatever the process preset asks for, and the filament
-  end G-code sends `M220 S100` to put it back. Because the slicer doesn't know
-  about it, **Creality Print's time estimate is about half the real print
-  time** for ABS and ASA — double it when quoting. A cancelled print skips the
-  end G-code, so if the next print looks slow, send `M220 S100` from the
-  printer's console
 - **Max volumetric speed** stays at each printer's stock value for PLA, PETG
   and ABS, because Creality tunes it per hotend: between 12 and 18 mm³/s
   depending on printer and material. ASA is held at 12 mm³/s everywhere

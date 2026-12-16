@@ -21,14 +21,8 @@
     "fan_min_speed": [
         "0"
     ],
-    "filament_end_gcode": [
-        "; filament end gcode\n; restore normal speed for the next print\nM220 S100\n"
-    ],
     "filament_settings_id": [
         "Generic ABS @Creality Ender-5 Max 0.4 nozzle - Calibrated"
-    ],
-    "filament_start_gcode": [
-        "; filament start gcode\n; ABS/ASA: run every move at 50 % speed\nM220 S50\n"
     ],
     "from": "User",
     "full_fan_speed_layer": [
