@@ -88,10 +88,33 @@ other preset here rather than calibrated on each printer, so watch the first
 prints on the Hi, K2 Plus and Ender-5 Max.
 
 Speed, acceleration and jerk are left at Creality's stock values in every
-standard preset, the K1 Max ASA included. The exceptions are the K2 Plus ASA
-fine-detail preset, the Hi keyrings and detail-text presets, and the Hi
-`ASA or ABS` preset, which slow walls and infill deliberately. Use the 0.16mm
-variants for the finest relief work.
+PLA and PETG standard preset. The Hi keyrings and detail-text presets slow
+walls and infill deliberately. Use the 0.16mm variants for the finest relief
+work.
+
+**Every ASA and ABS process preset runs at half speed.** On all three printers
+that have one (the Hi, K1 Max and K2 Plus), these speeds are set to 50 % of
+the preset's previous value:
+
+- outer and inner walls
+- small perimeters
+- sparse infill, solid infill and top surface
+- gap fill
+- first layer walls and infill
+- support and support interface
+- skirt
+
+Where the preset had inherited a speed, the value halved was the stock
+Creality speed. The time estimate in Creality Print reflects the slower
+speeds, so quotes stay accurate. These stay as they were, on purpose:
+
+- **Travel** — slower travel only adds oozing and stringing
+- **Acceleration and jerk** — they're about ringing, not speed
+- **Bridge and overhang speeds** — these are already 10–50 mm/s. Halving them
+  again with ABS/ASA's low fan makes bridges sag rather than improve
+
+The Ender-5 Max has no ASA or ABS process preset, so ABS and ASA print there
+at its PLA/PETG process speeds.
 
 What stays per-printer or per-material:
 
@@ -185,9 +208,11 @@ material.
 - **PETG** — 3 walls
 - **ASA** — 6 walls and 40 % infill for strength
 - **ASA or ABS** — 0.20mm only. 3 walls, 12 % infill, a 0.28 mm first layer at
-  25 mm/s (45 mm/s infill), the first 3 layers slowed, and slower walls and
-  infill: 100 mm/s outer wall at 3000 mm/s², 150 mm/s inner walls and solid
-  infill, 180 mm/s sparse infill, 120 mm/s gap fill and 100 mm/s top surface
+  12.5 mm/s (22.5 mm/s infill), the first 3 layers slowed, and slower walls and
+  infill: 50 mm/s outer wall at 3000 mm/s², 75 mm/s inner walls and solid
+  infill, 90 mm/s sparse infill, 60 mm/s gap fill and 50 mm/s top surface.
+  These are half its earlier hand-tuned values (see the ASA and ABS half-speed
+  note above)
 
 - **PLA (keyrings)** — 0.12mm only, inheriting `0.12mm Standard @Creality Hi
   0.4 nozzle`, for flat keyrings carrying small raised text. It departs from
@@ -265,7 +290,7 @@ Process presets inherit `0.20mm Standard @Creality K1 Max 0.4 nozzle`, all at 3 
 
 - **PLA** — 5 bottom shell layers
 - **PETG** — nothing beyond the shared baseline
-- **ASA** — the heavily tuned one, and the source of the baseline's surface extras. 4 walls, 25 % infill, a 0.21 mm support Z gap, elephant foot and XY hole compensation. Speed, acceleration and jerk are stock like every other profile; its former hand-tuned ladder (120 mm/s outer wall at 2500, a 30 mm/s first layer at 500, 40 / 25 / 20 mm/s overhangs, 400 mm/s travel) is recoverable from commit `fd470b1` if ASA first layers or overhangs suffer without it
+- **ASA** — the heavily tuned one, and the source of the baseline's surface extras. 4 walls, 25 % infill, a 0.21 mm support Z gap, elephant foot and XY hole compensation. Acceleration and jerk are stock, and its speeds are half of stock like every ASA and ABS preset; its former hand-tuned ladder (120 mm/s outer wall at 2500, a 30 mm/s first layer at 500, 40 / 25 / 20 mm/s overhangs, 400 mm/s travel) is recoverable from commit `fd470b1` if ASA first layers or overhangs suffer without it
 
 ### Creality K2 Plus
 
@@ -346,11 +371,13 @@ from the Hi `ASA or ABS` preset.
   carries the shared 100 % raft first layer, expanded 5 mm.
   Outer walls are precise at 0.38 mm line width, with crossing walls reduced.
 - **ASA (fine detail)** — 0.20mm only, derived from the 0.12mm Fine Detail
-  preset by dropping its layer-height overrides. It is the one profile that
-  leaves Creality's stock speeds behind: a 60 mm/s outer wall against stock 200,
-  120 mm/s inner walls against 300, and 150 mm/s across infill, solid infill,
-  top surface and gap fill. Small perimeters under 6 mm slow to 30 mm/s, and the
-  first layer runs 40 mm/s for both walls and infill. Line widths go narrower
+  preset by dropping its layer-height overrides. Its speeds are the furthest
+  below Creality's stock, and since the ASA and ABS half-speed change they are
+  halved again: a 30 mm/s outer wall against stock 200, 60 mm/s inner walls
+  against 300, and 75 mm/s across infill, solid infill, top surface and gap
+  fill. Small perimeters under 6 mm slow to 15 mm/s, and the first layer runs
+  20 mm/s for both walls and infill. The 0.12mm Fine Detail preset carries the
+  same speeds. Line widths go narrower
   than the shared fine-detail baseline — 0.36 mm outer wall and top surface,
   0.4 mm inner — with the minimum bead width down to 62.5 % of the nozzle so
   Arachne keeps thinner features as walls. Elephant foot compensation is off,
