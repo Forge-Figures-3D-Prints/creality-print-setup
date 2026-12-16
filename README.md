@@ -22,14 +22,14 @@ Creality Print keeps user presets in an application-support folder that gets wip
 | Creality Hi | — | PLA · PLA (0.2 nozzle) · PETG · ABS | PLA · PETG · ASA · PLA (keyrings, 0.4 and 0.2 nozzle) · PLA (detail text) |
 | Creality K1 Max | PLA · PETG · ASA | PLA · PETG · ABS · ASA | PLA · PETG · ASA |
 | Creality K2 Plus | ASA (−0.05 mm Z offset) · purge and wipe (every layer · 5th · 10th) · wipe only (every layer · 10th) | PLA · PETG · ABS · ASA | PLA · PETG · ASA · PLA (figurines) · ASA (fine detail) |
-| Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA · PETG |
+| Creality Ender-5 Max | — | PLA · PETG · ABS · ASA | PLA · PETG · ASA or ABS |
 
 Process profiles exist at both 0.20mm and 0.16mm, so the counts above are per
-layer height — 27 process profiles in total. The specials are the exceptions:
+layer height — 28 process profiles in total. The specials are the exceptions:
 the K2 Plus figurines and fine-detail presets exist at 0.20mm only, and the Hi
 keyrings presets at a single layer height each — 0.12mm on the 0.4 nozzle,
 0.10mm on the 0.2 — and the Hi detail-text preset at 0.20mm only. The
-Ender-5 Max PLA and PETG presets also exist at 0.2mm only, because Creality
+Ender-5 Max PLA, PETG and ASA-or-ABS presets also exist at 0.2mm only, because Creality
 ships no 0.16mm stock preset for that printer to inherit.
 
 Every printer has the same filament presets, with the same settings per
@@ -92,9 +92,8 @@ PLA and PETG standard preset. The Hi keyrings and detail-text presets slow
 walls and infill deliberately. Use the 0.16mm variants for the finest relief
 work.
 
-**Every ASA and ABS process preset runs at half speed.** On all three printers
-that have one (the Hi, K1 Max and K2 Plus), these speeds are set to 50 % of
-the preset's previous value:
+**Every ASA and ABS process preset runs at half speed**, on all four printers.
+These speeds are set to 50 % of the preset's previous value:
 
 - outer and inner walls
 - small perimeters
@@ -113,8 +112,9 @@ speeds, so quotes stay accurate. These stay as they were, on purpose:
 - **Bridge and overhang speeds** — these are already 10–50 mm/s. Halving them
   again with ABS/ASA's low fan makes bridges sag rather than improve
 
-The Ender-5 Max has no ASA or ABS process preset, so ABS and ASA print there
-at its PLA/PETG process speeds.
+The one exception is the Hi `ASA or ABS` first layer. It was already slowed
+to 25 mm/s (45 mm/s infill), and halving that again gave 12.5 mm/s. That costs
+time without improving adhesion, so it runs at 20 mm/s (30 mm/s infill).
 
 What stays per-printer or per-material:
 
@@ -199,7 +199,7 @@ material.
 - **PETG** — 3 walls
 - **ASA** — 6 walls and 40 % infill for strength
 - **ASA or ABS** — 0.20mm only. 3 walls, 12 % infill, a 0.28 mm first layer at
-  12.5 mm/s (22.5 mm/s infill), the first 3 layers slowed, and slower walls and
+  20 mm/s (30 mm/s infill), the first 3 layers slowed, and slower walls and
   infill: 50 mm/s outer wall at 3000 mm/s², 75 mm/s inner walls and solid
   infill, 90 mm/s sparse infill, 60 mm/s gap fill and 50 mm/s top surface.
   These are half its earlier hand-tuned values (see the ASA and ABS half-speed
@@ -399,6 +399,16 @@ differences still apply: 3000 mm/s² wall acceleration against 5000, a 0.55 mm
 first-layer line against 0.5, 80 mm/s first-layer infill against 105, and
 180 mm/s top surface against 200. The preset was written here rather than
 calibrated, so neither preset has been print-tested yet.
+
+The ASA or ABS process preset is the K2 Plus 0.20mm `ASA or ABS` preset
+moved across the same way. It has the same 15 mm brim touching the part,
+10 % infill, 5 support interface top layers, and hybrid tree supports with
+5 mm branches over a honeycomb base. Its speeds are half the Ender-5 Max
+stock: 100 mm/s outer wall, 150 mm/s inner walls, 135 mm/s sparse infill,
+125 mm/s solid infill, 90 mm/s top surface, 100 mm/s gap fill and a
+30 mm/s first layer (40 mm/s infill). The support Z gap stays at stock, like
+the PLA preset. Pair it with the Generic ABS or ASA filament preset. Like the
+other two, it hasn't been print-tested.
 
 There are no 0.16mm variants, because Creality ships no 0.16mm stock preset for
 the Ender-5 Max. There's no Ender-5 Max printer preset in the repo yet.
