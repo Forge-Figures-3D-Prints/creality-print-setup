@@ -67,7 +67,8 @@ deliberate overrides.
 - **Travel** — avoid crossing walls, so the nozzle routes around finished
   detail instead of dragging across it and stringing between raised features
 - **Infill** — gyroid
-- **Supports** — enabled, organic tree (auto) at a 45° threshold, small
+- **Supports** — enabled, organic tree (auto) at a 45° threshold unless noted
+  under a printer below, small
   overhangs kept rather than pruned, built from the plate only, 0.5 mm XY
   clearance, and a rectilinear interface at 0.7 mm spacing with a 0.15 mm²
   minimum area
@@ -124,7 +125,8 @@ machines.
 | Exhaust fan printing / finished | — | — | 20 / 100 % | 40 / 100 % |
 
 The bed temperature is set on the textured, smooth (hot) and epoxy-resin plates
-alike, so it applies whichever sheet is fitted. The cool plate is left at stock.
+alike, so it applies whichever sheet is fitted, apart from the K2 Plus ABS
+exception below. The cool plate is left at stock.
 
 The table is the target. A few values can't be the same on every machine, so
 they vary:
@@ -138,11 +140,14 @@ they vary:
 - **Max volumetric speed** stays at each printer's stock value for PLA, PETG
   and ABS, because Creality tunes it per hotend: between 12 and 18 mm³/s
   depending on printer and material. ASA is held at 12 mm³/s everywhere
-- **The K2 Plus PETG preset** is the one filament preset calibrated past the
-  table. Its flow ratio is 0.9975, from a flow calibration on that printer;
+- **The K2 Plus PETG preset** is the one filament preset with a calibrated flow
+  ratio: 0.9975, from a flow calibration on that printer;
   every other preset keeps the stock flow ratio. It also turns chamber
   temperature control off explicitly, and leaves the overhang fan and
   fan-cooling layer time at the K2 Plus stock values instead of 90 % and 30 s
+- **The K2 Plus ABS preset** targets a 60 °C chamber instead of 55 °C, and runs
+  its first layer at 105 °C instead of 110 °C on the epoxy-resin plate only. The
+  textured and smooth plates stay at 110 °C
 - **The Hi's 0.2 mm nozzle PLA preset** uses the same temperatures and cooling,
   but keeps the small-nozzle limits from its `CR-PLA @Creality Hi 0.2 nozzle`
   base: a 1 mm³/s volumetric limit and a 14 s layer-time slowdown
@@ -316,7 +321,9 @@ from the Hi `ASA or ABS` preset.
 - **PLA** — nothing beyond the shared baseline
 - **PETG** — identical to the PLA pair: PETG needs no process tuning of its
   own, only its own cooling
-- **ASA** — 5 interface top layers, plus the shared ASA brim.
+- **ASA** — 5 interface top layers, plus the shared ASA brim. The 0.20mm
+  preset also swaps the shared organic supports for hybrid tree, with 5 mm
+  branches over a honeycomb base. The 0.16mm preset stays organic
 - **PLA (figurines)** — 0.20mm only. It replaces an earlier miniatures preset
   (still in git history) and starts from the same place — 5 % adaptive cubic
   infill, hybrid tree supports — but aims at a clean support interface rather
